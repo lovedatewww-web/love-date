@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Для тебя ❤️</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+margin:0;
+min-height:100vh;
+background:linear-gradient(135deg,#ffd1e3,#fff);
+color:#8b2550;
+text-align:center;
+overflow-x:hidden;
+}
+
+
+/* 3D зайчик */
+
+.rabbit{
+font-size:100px;
+filter:drop-shadow(0 15px 10px #999);
+animation:jump 2s infinite;
+}
+
+@keyframes jump{
+50%{
+transform:translateY(-20px) rotate(5deg);
+}
+}
+
+
+/* карточки */
+
+.card{
+background:white;
+width:90%;
+max-width:430px;
+margin:30px auto;
+padding:25px;
+border-radius:35px;
+box-shadow:
+0 20px 40px rgba(0,0,0,.15);
+animation:show 1s;
+}
+
+
+@keyframes show{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+
+
+.photo{
+width:90%;
+border-radius:30px;
+box-shadow:0 10px 25px #999;
+}
+
+
+
+button{
+
+background:#ff4d88;
+color:white;
+border:0;
+padding:16px 35px;
+border-radius:50px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+
+}
+
+
+button:hover{
+transform:scale(1.1);
+}
+
+
+
+.hidden{
+display:none;
+}
+
+
+
+/* сердечки */
+
+.heart{
+
+position:fixed;
+top:-20px;
+font-size:25px;
+animation:fall linear infinite;
+z-index:-1;
+
+}
+
+
+@keyframes fall{
+
+to{
+top:110vh;
+transform:rotate(360deg);
+}
+
+}
+
+
+
+/* музыка */
+
+.music{
+
+position:fixed;
+top:15px;
+right:15px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<audio class="music" controls>
+<source src="music.mp3">
+</audio>
+
+
+
+<div class="rabbit">
+🐰❤️
+</div>
+
+
+
+<div class="card">
+
+
+<h1>
+Для самой прекрасной девушки ❤️
+</h1>
+
+
+<!-- сюда встроишь фото -->
+
+<img 
+class="photo"
+src="photo.jpg"
+>
+
+
+<p>
+
+🌹 Ты очень красивая
+
+<br>
+
+✨ У тебя особенная улыбка
+
+<br>
+
+❤️ Мне хочется подарить тебе счастливый момент
+
+</p>
+
+
+
+<button onclick="next()">
+
+Продолжить 💌
+
+</button>
+
+
+</div>
+
+
+
+<div class="card hidden" id="question">
+
+
+<h2>
+Ответь мне на пару вопросов 😊
+</h2>
+
+
+<p>
+Любишь красивые сюрпризы?
+</p>
+
+
+<button onclick="datePage()">
+Да ❤️
+</button>
+
+
+</div>
+
+
+
+<div class="card hidden" id="date">
+
+
+<h2>
+Я хочу пригласить тебя на свидание ❤️
+</h2>
+
+
+<button onclick="menuPage()">
+Да 🥰
+</button>
+
+
+<button id="no">
+Нет 🙈
+</button>
+
+
+</div>
+
+
+
+<script>
+
+
+function next(){
+
+document.querySelector(".card")
+.style.display="none";
+
+document.getElementById("question")
+.classList.remove("hidden");
+
+}
+
+
+
+function datePage(){
+
+document.getElementById("question")
+.classList.add("hidden");
+
+document.getElementById("date")
+.classList.remove("hidden");
+
+}
+
+
+
+function menuPage(){
+
+alert("Продолжение с выбором еды ❤️");
+
+}
+
+
+
+
+// убегающая кнопка нет
+
+let no=document.getElementById("no");
+
+
+no.onmouseover=function(){
+
+no.style.position="absolute";
+
+no.style.left=Math.random()*300+"px";
+
+no.style.top=Math.random()*300+"px";
+
+}
+
+
+
+
+// падающие сердечки
+
+setInterval(()=>{
+
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"%";
+
+h.style.animationDuration=
+(3+Math.random()*5)+"s";
+
+
+document.body.appendChild(h);
+
+
+setTimeout(()=>{
+
+h.remove();
+
+},8000);
+
+
+},500);
+
+
+
+</script>
+
+<!-- СТРАНИЦА ВЫБОРА СВИДАНИЯ -->
+
+<div class="card hidden" id="menu">
+
+<h2>
+Что хочешь покушать? 🍽❤️
+</h2>
+
+
+<div class="food">
+
+
+<div class="food-item" onclick="chooseFood('Бургер 🍔')">
+<img src="burger.jpg">
+<p>Бургер 🍔</p>
+</div>
+
+
+<div class="food-item" onclick="chooseFood('Кофе ☕')">
+<img src="coffee.jpg">
+<p>Кофе ☕</p>
+</div>
+
+
+<div class="food-item" onclick="chooseFood('Тортик 🍰')">
+<img src="cake.jpg">
+<p>Тортик 🍰</p>
+</div>
+
+
+<div class="food-item" onclick="chooseFood('Чипсы 🍟')">
+<img src="chips.jpg">
+<p>Чипсы 🍟</p>
+</div>
+
+
+</div>
+
+
+
+<h3>
+Когда увидимся? ❤️
+</h3>
+
+
+<input type="date" id="day">
+
+<br><br>
+
+<input type="time" id="time">
+
+
+<h3>
+Где встретимся? 📍
+</h3>
+
+
+<input 
+id="place"
+placeholder="Например: кофейня, парк..."
+>
+
+
+<br>
+
+
+<button onclick="sendAnswer()">
+
+Отправить ❤️
+
+</button>
+
+
+</div>
+
+
+
+<style>
+
+
+.food{
+
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+
+}
+
+
+.food-item{
+
+width:130px;
+background:#fff0f6;
+border-radius:20px;
+padding:10px;
+margin:8px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+
+.food-item:hover{
+
+transform:scale(1.1);
+
+}
+
+
+.food-item img{
+
+width:100%;
+height:90px;
+object-fit:cover;
+border-radius:15px;
+
+}
+
+
+input{
+
+padding:14px;
+border-radius:20px;
+border:1px solid pink;
+font-size:16px;
+width:90%;
+
+}
+
+
+</style>
+
+
+
+<script>
+
+
+let food="";
+
+
+function menuPage(){
+
+document.getElementById("date")
+.classList.add("hidden");
+
+
+document.getElementById("menu")
+.classList.remove("hidden");
+
+}
+
+
+
+function chooseFood(value){
+
+food=value;
+
+alert("Выбрано: "+value+" ❤️");
+
+}
+
+
+
+function sendAnswer(){
+
+
+let day=
+document.getElementById("day").value;
+
+
+let time=
+document.getElementById("time").value;
+
+
+let place=
+document.getElementById("place").value;
+
+
+
+alert(
+"Спасибо ❤️\n\n"+
+"Еда: "+food+
+"\nДата: "+day+
+"\nВремя: "+time+
+"\nМесто: "+place
+);
+
+
+}
+
+
+</script>
+
+</body>
+</html>
