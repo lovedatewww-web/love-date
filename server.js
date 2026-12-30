@@ -5,8 +5,7 @@ const CHAT_ID = process.env.CHAT_ID;
 
 async function sendTelegram(message) {
 
-const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-
+const url = https://api.telegram.org/bot${BOT_TOKEN}/sendMessage;
 
 await fetch(url, {
 method: "POST",
@@ -23,12 +22,28 @@ text: message
 
 const server = http.createServer(async (req, res) => {
 
-if (req.url === "/") {
+if (req.method === "POST") {
 
-await sendTelegram("Бот для свидания запущен ❤️");
+let body = "";
+
+req.on("data", chunk => {
+  body += chunk;
+});
+
+req.on("end", async () => {
+
+  let data = JSON.parse(body);
+
+  await sendTelegram(data.message);
+
+  res.writeHead(200);
+  res.end("OK");
+
+});
+} else {
 
 res.writeHead(200);
-res.end("OK");
+res.end("Server works");
 }
 
 });
