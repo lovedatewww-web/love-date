@@ -5,7 +5,7 @@ const CHAT_ID = process.env.CHAT_ID;
 
 async function sendTelegram(message) {
 
-const url = https://api.telegram.org/bot${BOT_TOKEN}/sendMessage;
+const url =  https://api.telegram.org/bot${BOT_TOKEN}/sendMessage;
 
 await fetch(url, {
 method: "POST",
