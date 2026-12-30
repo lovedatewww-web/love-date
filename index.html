@@ -508,7 +508,6 @@ let message =
 "\n⏰ Время: " + time +
 "\n📍 Место: " + place;
 
-
 fetch("https://love-date-ep1k.onrender.com", {
 method: "POST",
 headers:{
@@ -517,10 +516,13 @@ headers:{
 body: JSON.stringify({
 message: message
 })
-});
-
-
+})
+.then(() => {
 alert("Отправлено ❤️");
+})
+.catch(() => {
+alert("Ошибка отправки 😢");
+});
 
 }
 
