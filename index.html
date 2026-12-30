@@ -516,14 +516,48 @@ headers:{
 body: JSON.stringify({
 message: message
 })
-})
+
 .then(() => {
-alert("Отправлено ❤️");
+
+document.getElementById("menu")
+.classList.add("hidden");
+
+document.getElementById("final")
+.classList.remove("hidden");
+
 })
+  
 .catch(() => {
 alert("Ошибка отправки 😢");
 });
 
 }
+
+<div class="card hidden" id="final">
+
+<img src="photo.jpg" style="
+width:220px;
+height:220px;
+object-fit:cover;
+border-radius:50%;
+">
+
+<h2>
+Спасибо ❤️
+</h2>
+
+<p>
+Мне очень приятно, что ты открыла это приглашение 🥰
+</p>
+
+<p>
+Ты особенная, и я хочу подарить тебе красивый момент ✨
+</p>
+
+<p>
+Пусть этот день будет наполнен улыбками и счастьем ❤️
+</p>
+
+</div>
 
 </script>  
