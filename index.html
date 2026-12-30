@@ -493,33 +493,30 @@ alert("Выбрано: "+value+" ❤️");
 
 function sendAnswer(){
 
-
-let day=
-document.getElementById("day").value;
-
-
-let time=
-document.getElementById("time").value;
+let day = document.getElementById("day").value;
+let time = document.getElementById("time").value;
+let place = document.getElementById("place").value;
 
 
-let place=
-document.getElementById("place").value;
+let message =
+"❤️ Новое приглашение\n\n" +
+"🍔 Еда: " + food +
+"\n📅 Дата: " + day +
+"\n⏰ Время: " + time +
+"\n📍 Место: " + place;
 
 
+fetch("https://love-date-ep1k.onrender.com", {
+method: "POST",
+headers:{
+"Content-Type":"application/json"
+},
+body: JSON.stringify({
+message: message
+})
+});
 
-alert(
-"Спасибо ❤️\n\n"+
-"Еда: "+food+
-"\nДата: "+day+
-"\nВремя: "+time+
-"\nМесто: "+place
-);
 
+alert("Отправлено ❤️");
 
 }
-
-
-</script>
-
-</body>
-</html>
