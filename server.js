@@ -1,22 +1,37 @@
-const BOT_TOKEN = "9190705931:AAGt1A6LPA9HMtT0pUSa7b1ie0POxj1eNDs";
-const CHAT_ID = "9242929228";
+const http = require("http");
 
-async function sendTelegram(message){
+const BOT_TOKEN = process.env.BOT_TOKEN;
+const CHAT_ID = process.env.CHAT_ID;
 
-const url =
-https://api.telegram.org/bot${BOT_TOKEN}/sendMessage;
+async function sendTelegram(message) {
 
-await fetch(url,{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
+const url = https://api.telegram.org/bot${BOT_TOKEN}/sendMessage;
+
+await fetch(url, {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
 },
-body:JSON.stringify({
-chat_id:CHAT_ID,
-text:message
+body: JSON.stringify({
+chat_id: CHAT_ID,
+text: message
 })
 });
 
 }
 
-sendTelegram("Бот подключен ❤️");
+const server = http.createServer(async (req, res) => {
+
+if (req.url === "/") {
+
+await sendTelegram("Бот для свидания запущен ❤️");
+
+res.writeHead(200);
+res.end("OK");
+}
+
+});
+
+server.listen(3000, () => {
+console.log("Server started");
+});
